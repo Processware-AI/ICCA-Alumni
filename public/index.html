@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICCA 총동문회 - 중소기업 대표자 아카데미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #333; line-height: 1.6; background: #fff; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; }
+:root {
+  --primary: #1a3a5c; --primary-light: #2a5a8c; --accent: #c8963e; --accent-light: #e8b85e;
+  --dark: #0d1b2a; --gray: #6c757d; --light: #f8f9fa; --border: #dee2e6;
+  --shadow: 0 2px 15px rgba(0,0,0,0.08); --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  --radius: 8px; --max-width: 1200px; --transition: all 0.3s ease;
+}
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+.section { padding: 80px 0; }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+.section-title p { color: var(--gray); font-size: 1.05rem; }
+.section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent); margin: 15px auto 0; }
+.btn { display: inline-block; padding: 12px 30px; border-radius: var(--radius); font-weight: 600; cursor: pointer; transition: var(--transition); border: none; font-size: 0.95rem; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-light); transform: translateY(-2px); }
+.btn-outline { background: transparent; border: 2px solid #fff; color: #fff; }
+.btn-outline:hover { background: #fff; color: var(--primary); }
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.97); box-shadow: 0 1px 10px rgba(0,0,0,0.08); transition: var(--transition); }
+.header .container { display: flex; align-items: center; justify-content: space-between; height: 75px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-icon { width: 45px; height: 45px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 800; font-size: 1.1rem; }
+.logo-text h1 { font-size: 1.2rem; color: var(--primary); line-height: 1.2; }
+.logo-text span { font-size: 0.75rem; color: var(--gray); }
+.nav { display: flex; align-items: center; gap: 5px; }
+.nav a { padding: 8px 16px; border-radius: var(--radius); color: var(--primary); font-weight: 500; font-size: 0.92rem; transition: var(--transition); }
+.nav a:hover, .nav a.active { background: var(--primary); color: #fff; }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.btn-login { padding: 8px 20px; font-size: 0.88rem; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+.hamburger span { width: 25px; height: 2px; background: var(--primary); transition: var(--transition); }
+.hero { margin-top: 75px; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--primary-light) 100%); min-height: 550px; display: flex; align-items: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 700px; height: 700px; border-radius: 50%; background: rgba(200,150,62,0.08); }
+.hero .container { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.hero-content { max-width: 600px; color: #fff; }
+.hero-badge { display: inline-block; background: rgba(200,150,62,0.2); color: var(--accent-light); padding: 6px 18px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 20px; border: 1px solid rgba(200,150,62,0.3); }
+.hero-content h2 { font-size: 2.8rem; line-height: 1.3; margin-bottom: 15px; }
+.hero-content h2 em { font-style: normal; color: var(--accent-light); }
+.hero-content p { font-size: 1.1rem; opacity: 0.85; margin-bottom: 35px; line-height: 1.8; }
+.hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 40px; margin-top: 50px; }
+.hero-stat h3 { font-size: 2.2rem; color: var(--accent-light); }
+.hero-stat p { font-size: 0.85rem; opacity: 0.7; margin-top: 2px; }
+.announce-bar { background: var(--dark); color: #fff; padding: 12px 0; font-size: 0.9rem; overflow: hidden; }
+.announce-inner { display: flex; align-items: center; gap: 20px; }
+.announce-label { background: var(--accent); padding: 4px 14px; border-radius: 4px; font-weight: 700; font-size: 0.8rem; white-space: nowrap; }
+.announce-text { white-space: nowrap; animation: marquee 25s linear infinite; }
+@keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-image { background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: var(--radius); height: 400px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.15); font-size: 8rem; font-weight: 800; }
+.about-content h3 { font-size: 1.5rem; color: var(--primary); margin-bottom: 15px; }
+.about-content p { color: var(--gray); margin-bottom: 20px; }
+.about-list { display: flex; flex-direction: column; gap: 12px; margin: 25px 0; }
+.about-list li { display: flex; align-items: flex-start; gap: 10px; }
+.about-list li::before { content: '\2713'; color: var(--accent); font-weight: 700; margin-top: 2px; }
+.activities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+.activity-card { background: #fff; border-radius: var(--radius); padding: 35px 25px; text-align: center; box-shadow: var(--shadow); transition: var(--transition); border: 1px solid var(--border); }
+.activity-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.activity-icon { width: 70px; height: 70px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #fff; }
+.activity-card h4 { font-size: 1.1rem; color: var(--primary); margin-bottom: 10px; }
+.activity-card p { font-size: 0.9rem; color: var(--gray); }
+.notice-events { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.ne-box { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.ne-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; border-bottom: 1px solid var(--border); }
+.ne-header h3 { font-size: 1.15rem; color: var(--primary); }
+.ne-header a { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+.ne-list { padding: 10px 0; }
+.ne-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 25px; transition: var(--transition); cursor: pointer; }
+.ne-item:hover { background: var(--light); }
+.ne-item-title { font-size: 0.93rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ne-item-date { font-size: 0.82rem; color: var(--gray); margin-left: 15px; white-space: nowrap; }
+.ne-item .badge { display: inline-block; background: var(--accent); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 3px; margin-right: 8px; }
+.event-item { display: flex; gap: 20px; padding: 20px 25px; transition: var(--transition); cursor: pointer; }
+.event-item:hover { background: var(--light); }
+.event-date-box { min-width: 55px; text-align: center; background: var(--primary); color: #fff; border-radius: var(--radius); padding: 8px 10px; }
+.event-date-box .month { font-size: 0.7rem; text-transform: uppercase; }
+.event-date-box .day { font-size: 1.4rem; font-weight: 700; }
+.event-info h4 { font-size: 0.95rem; margin-bottom: 4px; }
+.event-info p { font-size: 0.82rem; color: var(--gray); }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.gallery-item { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; cursor: pointer; background: linear-gradient(135deg, #e2e8f0, #cbd5e1); }
+.gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery-overlay { position: absolute; inset: 0; background: rgba(26,58,92,0.7); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; opacity: 0; transition: var(--transition); }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay h4 { font-size: 1rem; margin-bottom: 4px; }
+.gallery-overlay p { font-size: 0.82rem; opacity: 0.8; }
+.gallery-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: rgba(26,58,92,0.15); font-weight: 800; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+.org-chart { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.org-president { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 35px 50px; border-radius: var(--radius); text-align: center; box-shadow: var(--shadow-lg); }
+.org-photo { width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 15px; background: rgba(255,255,255,0.15); border: 3px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; overflow: hidden; transition: var(--transition); }
+.org-photo img { width: 100%; height: 100%; object-fit: cover; }
+.org-photo .photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.7rem; opacity: 0.6; }
+.org-photo .photo-placeholder .icon { font-size: 1.6rem; }
+.org-president h4 { font-size: 1.3rem; }
+.org-president p { opacity: 0.8; font-size: 0.9rem; }
+.org-line { width: 2px; height: 30px; background: var(--border); }
+.org-vps { display: flex; gap: 25px; flex-wrap: wrap; justify-content: center; }
+.org-vp { background: #fff; border: 2px solid var(--primary); padding: 25px 30px; border-radius: var(--radius); text-align: center; min-width: 170px; transition: var(--transition); }
+.org-vp:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.org-vp .org-photo { width: 80px; height: 80px; background: var(--light); border-color: var(--border); }
+.org-vp .org-photo .photo-placeholder { color: var(--gray); }
+.org-vp h4 { color: var(--primary); font-size: 1rem; }
+.org-vp p { color: var(--gray); font-size: 0.85rem; }
+.org-departments { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.org-dept { background: var(--light); border: 1px solid var(--border); padding: 15px 25px; border-radius: var(--radius); text-align: center; min-width: 140px; }
+.org-dept h4 { font-size: 0.95rem; color: var(--primary); }
+.org-dept p { font-size: 0.8rem; color: var(--gray); }
+.batch-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+.batch-tab { padding: 8px 22px; border-radius: 20px; border: 1px solid var(--border); cursor: pointer; font-size: 0.9rem; transition: var(--transition); background: #fff; }
+.batch-tab:hover, .batch-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.members-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.member-card { background: #fff; border-radius: var(--radius); padding: 25px; text-align: center; box-shadow: var(--shadow); transition: var(--transition); border: 1px solid var(--border); }
+.member-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.member-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px; background: linear-gradient(135deg, var(--primary-light), var(--primary)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.5rem; font-weight: 700; }
+.member-card h4 { font-size: 1rem; color: var(--primary); }
+.member-card .company { font-size: 0.82rem; color: var(--gray); margin-top: 4px; }
+.member-card .batch { font-size: 0.75rem; color: var(--accent); margin-top: 2px; }
+.partners-grid { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.partner-logo { width: 160px; height: 80px; background: var(--light); border: 1px solid var(--border); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--gray); font-size: 0.85rem; transition: var(--transition); }
+.partner-logo:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+#contact { background: var(--light); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.contact-info { display: flex; flex-direction: column; gap: 25px; }
+.contact-item { display: flex; gap: 15px; }
+.contact-icon { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; flex-shrink: 0; }
+.contact-item h4 { font-size: 0.95rem; color: var(--primary); margin-bottom: 3px; }
+.contact-item p { font-size: 0.88rem; color: var(--gray); }
+.contact-form { background: #fff; padding: 35px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: var(--primary); }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 15px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem; font-family: inherit; transition: var(--transition); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,58,92,0.1); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.footer { background: var(--dark); color: rgba(255,255,255,0.7); padding: 60px 0 30px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-about h3 { color: #fff; font-size: 1.2rem; margin-bottom: 15px; }
+.footer-about p { font-size: 0.88rem; line-height: 1.8; }
+.footer-col h4 { color: #fff; font-size: 0.95rem; margin-bottom: 15px; }
+.footer-col a { display: block; font-size: 0.88rem; padding: 4px 0; transition: var(--transition); }
+.footer-col a:hover { color: var(--accent-light); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 25px; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; }
+.footer-social { display: flex; gap: 12px; }
+.footer-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; transition: var(--transition); font-size: 0.85rem; }
+.footer-social a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: #fff; border-radius: var(--radius); padding: 40px; max-width: 450px; width: 90%; position: relative; }
+.modal-close { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--gray); background: none; border: none; }
+.modal h3 { font-size: 1.3rem; color: var(--primary); margin-bottom: 25px; text-align: center; }
+.modal .form-group { margin-bottom: 18px; }
+.modal .btn { width: 100%; text-align: center; }
+.modal-footer { text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--gray); }
+.modal-footer a { color: var(--accent); font-weight: 600; }
+.back-top { position: fixed; bottom: 30px; right: 30px; width: 45px; height: 45px; background: var(--primary); color: #fff; border-radius: 50%; border: none; cursor: pointer; font-size: 1.2rem; display: none; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); z-index: 999; transition: var(--transition); }
+.back-top.visible { display: flex; }
+.back-top:hover { background: var(--accent); transform: translateY(-3px); }
+@media (max-width: 1024px) {
+  .activities-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .members-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav { display: none; position: absolute; top: 75px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 20px; box-shadow: var(--shadow-lg); }
+  .nav.open { display: flex; }
+  .hamburger { display: flex; }
+  .hero-content h2 { font-size: 2rem; }
+  .hero-stats { gap: 20px; }
+  .about-grid, .notice-events, .contact-grid { grid-template-columns: 1fr; }
+  .about-image { height: 250px; }
+  .activities-grid, .gallery-grid, .members-grid { grid-template-columns: 1fr; }
+  .org-vps { flex-direction: column; align-items: center; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero .container { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header class="header"><div class="container">
+  <a href="#" class="logo"><div class="logo-icon">IC</div><div class="logo-text"><h1 id="siteName">ICCA 총동문회</h1><span id="siteSubtitle">중소기업 대표자 아카데미</span></div></a>
+  <nav class="nav" id="nav">
+    <a href="#home" class="active">홈</a><a href="#about">동문회 소개</a><a href="#activities">주요활동</a>
+    <a href="#notice">공지사항</a><a href="#gallery">갤러리</a><a href="#organization">조직도</a>
+    <a href="#members">회원</a><a href="#contact">오시는 길</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn btn-primary btn-login" onclick="openModal('loginModal')">로그인</button>
+    <div class="hamburger" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+</div></header>
+
+<section class="hero" id="home"><div class="container"><div class="hero-content">
+  <div class="hero-badge" id="heroBadge">2026 신규 회원 모집 중</div>
+  <h2 id="heroTitle">함께 성장하는<br><em>중소기업 대표자</em>들의<br>네트워크</h2>
+  <p id="heroDesc">ICCA 총동문회는 중소기업 대표자 아카데미를 수료한 CEO들의 교류와 협력을 위한 플랫폼입니다.</p>
+  <div class="hero-buttons"><a href="#about" class="btn btn-accent">동문회 소개</a><a href="#contact" class="btn btn-outline">가입 문의</a></div>
+  <div class="hero-stats">
+    <div class="hero-stat"><h3>25<span style="font-size:1rem">기</span></h3><p>누적 수료 기수</p></div>
+    <div class="hero-stat"><h3 id="statTotal">1,200<span style="font-size:1rem">+</span></h3><p>총 동문 수</p></div>
+    <div class="hero-stat"><h3>18<span style="font-size:1rem">년</span></h3><p>동문회 역사</p></div>
+  </div>
+</div></div></section>
+
+<div class="announce-bar"><div class="container"><div class="announce-inner">
+  <span class="announce-label">NEW</span>
+  <span class="announce-text" id="bannerText"></span>
+</div></div></div>
+
+<section class="section" id="about"><div class="container">
+  <div class="section-title"><h2>동문회 소개</h2><p>ICCA 총동문회의 비전과 가치를 소개합니다</p></div>
+  <div class="about-grid">
+    <div class="about-image">ICCA</div>
+    <div class="about-content">
+      <h3>경영의 미래를 함께 열어가는 CEO 네트워크</h3>
+      <p>ICCA(Industrial CEO Course Academy) 총동문회는 2008년 설립 이래, 중소기업 대표자들의 경영 역량 강화와 상호 협력을 위해 활발히 활동하고 있습니다.</p>
+      <p>매년 새로운 기수의 동문들이 합류하며, 경영 세미나, 해외 연수, 네트워킹 행사 등 다양한 프로그램을 통해 회원 간의 유대를 강화하고 있습니다.</p>
+      <ul class="about-list">
+        <li>경영 혁신 세미나 및 CEO 특강 개최</li>
+        <li>해외 경영 연수 및 기업 벤치마킹</li>
+        <li>동문 기업 간 비즈니스 매칭 및 협력</li>
+        <li>회원 기업 경영 컨설팅 지원</li>
+        <li>사회공헌 활동 및 장학사업</li>
+      </ul>
+      <a href="#activities" class="btn btn-primary">주요 활동 보기</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="activities" style="background:var(--light);"><div class="container">
+  <div class="section-title"><h2>주요 활동</h2><p>동문회의 핵심 활동 영역을 소개합니다</p></div>
+  <div class="activities-grid">
+    <div class="activity-card"><div class="activity-icon">&#x1F3EB;</div><h4>경영 세미나</h4><p>최신 경영 트렌드와 산업 동향에 대한 전문가 초청 세미나를 정기적으로 개최합니다.</p></div>
+    <div class="activity-card"><div class="activity-icon">&#x2708;</div><h4>해외 연수</h4><p>선진 기업 벤치마킹 및 글로벌 시장 탐색을 위한 해외 경영 연수를 진행합니다.</p></div>
+    <div class="activity-card"><div class="activity-icon">&#x1F91D;</div><h4>네트워킹</h4><p>정기 모임, 골프대회, 송년회 등을 통해 동문 간 긴밀한 네트워크를 구축합니다.</p></div>
+    <div class="activity-card"><div class="activity-icon">&#x1F4BC;</div><h4>비즈니스 협력</h4><p>동문 기업 간 공동 프로젝트, 공급망 협력, 기술 교류 등을 지원합니다.</p></div>
+    <div class="activity-card"><div class="activity-icon">&#x1F4CA;</div><h4>경영 컨설팅</h4><p>전문 컨설턴트와 연계하여 회원 기업의 경영 과제 해결을 지원합니다.</p></div>
+    <div class="activity-card"><div class="activity-icon">&#x1F393;</div><h4>장학사업</h4><p>동문 자녀 및 지역 인재를 대상으로 장학금을 지원하는 사회공헌 활동을 합니다.</p></div>
+    <div class="activity-card"><div class="activity-icon">&#x1F3C6;</div><h4>시상 및 포상</h4><p>우수 경영 사례, 사회공헌 등 모범적인 동문 기업을 발굴하고 시상합니다.</p></div>
+    <div class="activity-card"><div class="activity-icon">&#x1F4F0;</div><h4>소식지 발간</h4><p>동문 소식, 기업 탐방, 경영 칼럼 등을 담은 소식지를 분기별로 발간합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="notice"><div class="container">
+  <div class="section-title"><h2>공지사항 & 일정</h2><p>동문회의 최신 소식과 다가오는 일정을 확인하세요</p></div>
+  <div class="notice-events">
+    <div class="ne-box">
+      <div class="ne-header"><h3>공지사항</h3><a href="#">전체보기 &rarr;</a></div>
+      <div class="ne-list" id="noticeList"></div>
+    </div>
+    <div class="ne-box">
+      <div class="ne-header"><h3>다가오는 일정</h3><a href="#">전체보기 &rarr;</a></div>
+      <div class="ne-list" id="eventList"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="gallery" style="background:var(--light);"><div class="container">
+  <div class="section-title"><h2>갤러리</h2><p>동문회 활동 사진을 공유합니다</p></div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</div></section>
+
+<section class="section" id="organization"><div class="container">
+  <div class="section-title"><h2>조직도</h2><p>총동문회 임원 구성을 안내합니다</p></div>
+  <div class="org-chart" id="orgChart"></div>
+</div></section>
+
+<section class="section" id="members" style="background:var(--light);"><div class="container">
+  <div class="section-title"><h2>동문 회원</h2><p>기수별 동문 회원을 소개합니다</p></div>
+  <div class="batch-tabs" id="batchTabs"></div>
+  <div class="members-grid" id="membersGrid"></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-title"><h2>협력 기관</h2><p>동문회와 함께하는 협력 파트너</p></div>
+  <div class="partners-grid">
+    <div class="partner-logo">중소벤처기업부</div><div class="partner-logo">중소기업중앙회</div>
+    <div class="partner-logo">소상공인시장진흥공단</div><div class="partner-logo">한국경영기술지도사회</div>
+    <div class="partner-logo">산업통상자원부</div><div class="partner-logo">대한상공회의소</div>
+  </div>
+</div></section>
+
+<section class="section" id="contact"><div class="container">
+  <div class="section-title"><h2>오시는 길 & 문의</h2><p>동문회 사무국 연락처 및 위치 안내</p></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item"><div class="contact-icon">&#x1F4CD;</div><div><h4>주소</h4><p id="contactAddr">서울특별시 강남구 테헤란로 123</p></div></div>
+      <div class="contact-item"><div class="contact-icon">&#x260E;</div><div><h4>전화</h4><p id="contactPhone">02-1234-5678</p></div></div>
+      <div class="contact-item"><div class="contact-icon">&#x2709;</div><div><h4>이메일</h4><p id="contactEmail">info@icca-alumni.or.kr</p></div></div>
+      <div class="contact-item"><div class="contact-icon">&#x1F552;</div><div><h4>운영시간</h4><p>월~금 09:00 - 18:00 (공휴일 휴무)</p></div></div>
+      <div style="background:#e2e8f0;border-radius:var(--radius);height:200px;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:0.9rem;">지도 영역 (Google Maps / Kakao Map 연동 가능)</div>
+    </div>
+    <div class="contact-form">
+      <h3 style="font-size:1.15rem;color:var(--primary);margin-bottom:20px;">문의하기</h3>
+      <div class="form-row">
+        <div class="form-group"><label>이름</label><input type="text" id="inqName" placeholder="이름을 입력하세요"></div>
+        <div class="form-group"><label>연락처</label><input type="tel" id="inqPhone" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="form-group"><label>이메일</label><input type="email" id="inqEmail" placeholder="이메일을 입력하세요"></div>
+      <div class="form-group"><label>문의 유형</label><select id="inqType"><option value="">선택하세요</option><option>가입 문의</option><option>행사 문의</option><option>협력 제안</option><option>기타 문의</option></select></div>
+      <div class="form-group"><label>문의 내용</label><textarea id="inqContent" placeholder="문의 내용을 입력하세요"></textarea></div>
+      <button class="btn btn-primary" onclick="submitInquiry()">문의 보내기</button>
+    </div>
+  </div>
+</div></section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-about"><h3>ICCA 총동문회</h3><p>중소기업 대표자 아카데미 총동문회는 2008년 설립 이래 중소기업 CEO들의 경영 역량 강화와 상호 협력을 위해 활동하고 있습니다.</p></div>
+    <div class="footer-col"><h4>바로가기</h4><a href="#about">동문회 소개</a><a href="#activities">주요 활동</a><a href="#notice">공지사항</a><a href="#gallery">갤러리</a></div>
+    <div class="footer-col"><h4>회원</h4><a href="#members">동문 검색</a><a href="#organization">조직도</a><a href="#" onclick="openModal('loginModal');return false;">로그인</a><a href="#" onclick="openModal('joinModal');return false;">회원가입</a></div>
+    <div class="footer-col"><h4>연락처</h4><a id="footerPhone">02-1234-5678</a><a id="footerEmail">info@icca-alumni.or.kr</a><a id="footerAddr">서울시 강남구 테헤란로 123</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 ICCA 총동문회. All rights reserved. &nbsp;|&nbsp; <a href="admin.html" style="color:rgba(255,255,255,0.4);font-size:0.78rem;">관리자</a></span>
+    <div class="footer-social"><a href="#" title="YouTube">YT</a><a href="#" title="Blog">B</a><a href="#" title="KakaoTalk">K</a><a href="#" title="Instagram">IG</a></div>
+  </div>
+</div></footer>
+
+<div class="modal-overlay" id="loginModal"><div class="modal">
+  <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+  <h3>로그인</h3>
+  <div class="form-group"><label>아이디</label><input type="text" placeholder="아이디를 입력하세요" id="loginId"></div>
+  <div class="form-group"><label>비밀번호</label><input type="password" placeholder="비밀번호를 입력하세요" id="loginPw"></div>
+  <button class="btn btn-primary" onclick="doLogin()">로그인</button>
+  <div class="modal-footer">아직 회원이 아니신가요? <a href="#" onclick="closeModal('loginModal');openModal('joinModal');return false;">회원가입</a></div>
+</div></div>
+
+<div class="modal-overlay" id="joinModal"><div class="modal">
+  <button class="modal-close" onclick="closeModal('joinModal')">&times;</button>
+  <h3>회원가입 신청</h3>
+  <div class="form-group"><label>이름</label><input type="text" id="joinName" placeholder="이름"></div>
+  <div class="form-group"><label>수료 기수</label><select id="joinBatch"><option value="">기수 선택</option></select></div>
+  <div class="form-group"><label>회사명</label><input type="text" id="joinCompany" placeholder="회사명"></div>
+  <div class="form-group"><label>연락처</label><input type="tel" id="joinPhone" placeholder="010-0000-0000"></div>
+  <div class="form-group"><label>이메일</label><input type="email" id="joinEmail" placeholder="이메일"></div>
+  <button class="btn btn-primary" onclick="doJoin()">가입 신청</button>
+  <div class="modal-footer">이미 회원이신가요? <a href="#" onclick="closeModal('joinModal');openModal('loginModal');return false;">로그인</a></div>
+</div></div>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0})">&#x25B2;</button>
+
+<script>
+const API = '';
+
+// ===== Helpers =====
+async function api(url, opts = {}) {
+  if (opts.body && !(opts.body instanceof FormData)) {
+    opts.headers = { 'Content-Type': 'application/json', ...opts.headers };
+    opts.body = JSON.stringify(opts.body);
+  }
+  const res = await fetch(API + url, opts);
+  return res.json();
+}
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); }));
+
+// ===== Load Settings =====
+async function loadSettings() {
+  const s = await api('/api/settings');
+  if (s.site_name) document.getElementById('siteName').textContent = s.site_name;
+  if (s.subtitle) document.getElementById('siteSubtitle').textContent = s.subtitle;
+  if (s.hero_title) document.getElementById('heroTitle').innerHTML = s.hero_title.replace(/중소기업 대표자/g, '<em>중소기업 대표자</em>').replace(/\n/g, '<br>');
+  if (s.hero_desc) document.getElementById('heroDesc').textContent = s.hero_desc;
+  if (s.banner_text) document.getElementById('bannerText').innerHTML = s.banner_text.split('|||').map(t => t.trim()).join(' &nbsp;&nbsp;|&nbsp;&nbsp; ');
+  if (s.phone) { document.getElementById('contactPhone').textContent = s.phone; document.getElementById('footerPhone').textContent = s.phone; }
+  if (s.email) { document.getElementById('contactEmail').textContent = s.email; document.getElementById('footerEmail').textContent = s.email; }
+  if (s.address) { document.getElementById('contactAddr').textContent = s.address; document.getElementById('footerAddr').textContent = s.address; }
+}
+
+// ===== Load Notices =====
+async function loadNotices() {
+  const res = await api('/api/notices?limit=5');
+  const el = document.getElementById('noticeList');
+  el.innerHTML = res.data.map(n => {
+    const badge = (n.type === '중요' || n.type === '모집') ? `<span class="badge">${n.type}</span>` : '';
+    return `<div class="ne-item"><span class="ne-item-title">${badge}${n.title}</span><span class="ne-item-date">${n.date}</span></div>`;
+  }).join('');
+}
+
+// ===== Load Events =====
+async function loadEvents() {
+  const data = await api('/api/events?upcoming=true');
+  const el = document.getElementById('eventList');
+  el.innerHTML = data.slice(0, 4).map(e => {
+    const d = new Date(e.start_date);
+    const month = d.toLocaleString('en', { month: 'short' }).toUpperCase();
+    const day = d.getDate();
+    return `<div class="event-item">
+      <div class="event-date-box"><div class="month">${month}</div><div class="day">${day}</div></div>
+      <div class="event-info"><h4>${e.title}</h4><p>${e.location}</p></div>
+    </div>`;
+  }).join('');
+}
+
+// ===== Load Gallery =====
+async function loadGallery() {
+  const albums = await api('/api/gallery');
+  const el = document.getElementById('galleryGrid');
+  el.innerHTML = albums.slice(0, 5).map((a, i) => {
+    const coverHtml = a.cover
+      ? `<img src="/uploads/gallery/${a.cover}" alt="${a.title}">`
+      : `<div class="gallery-placeholder">${String(i + 1).padStart(2, '0')}</div>`;
+    return `<div class="gallery-item">${coverHtml}<div class="gallery-overlay"><h4>${a.title}</h4><p>${a.date}</p></div></div>`;
+  }).join('');
+}
+
+// ===== Load Organization =====
+async function loadOrg() {
+  const [officers, committees] = await Promise.all([api('/api/officers'), api('/api/committees')]);
+  const el = document.getElementById('orgChart');
+  const president = officers.find(o => o.position === '총동문회장');
+  const vps = officers.filter(o => o.position !== '총동문회장');
+
+  function photoHtml(o, size) {
+    if (o && o.photo) return `<div class="org-photo" style="width:${size}px;height:${size}px;"><img src="/uploads/officers/${o.photo}" alt="${o.name}"></div>`;
+    return `<div class="org-photo" style="width:${size}px;height:${size}px;"><span class="photo-placeholder"><span class="icon">&#x1F464;</span></span></div>`;
+  }
+
+  let html = '';
+  if (president) {
+    html += `<div class="org-president">${photoHtml(president, 100)}<p>${president.position}</p><h4>${president.name}</h4><p style="font-size:0.8rem;margin-top:5px;">${president.company}</p></div>`;
+  }
+  html += '<div class="org-line"></div><div class="org-vps">';
+  vps.forEach(o => {
+    html += `<div class="org-vp">${photoHtml(o, 80)}<p>${o.position}</p><h4>${o.name}</h4></div>`;
+  });
+  html += '</div><div class="org-line"></div><div class="org-departments">';
+  committees.forEach(c => {
+    html += `<div class="org-dept"><h4>${c.name}</h4><p>${c.description}</p></div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+// ===== Load Members =====
+let allMembers = [];
+async function loadMembers() {
+  const res = await api('/api/members?limit=200&status=활동');
+  allMembers = res.data;
+  const batches = [...new Set(allMembers.map(m => m.batch))].sort((a, b) => parseInt(b) - parseInt(a));
+  const tabsEl = document.getElementById('batchTabs');
+  tabsEl.innerHTML = `<div class="batch-tab active" onclick="filterBatch('all',this)">전체</div>` + batches.map(b => `<div class="batch-tab" onclick="filterBatch('${b}',this)">${b}</div>`).join('');
+  renderMembers('all');
+}
+
+function filterBatch(batch, el) {
+  document.querySelectorAll('.batch-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderMembers(batch);
+}
+
+function renderMembers(batch) {
+  const filtered = batch === 'all' ? allMembers : allMembers.filter(m => m.batch === batch);
+  document.getElementById('membersGrid').innerHTML = filtered.map(m => `
+    <div class="member-card"><div class="member-avatar">${m.name.charAt(0)}</div>
+    <h4>${m.name}</h4><div class="company">${m.company}</div><div class="batch">${m.batch} 수료</div></div>
+  `).join('');
+}
+
+// ===== Contact Form =====
+async function submitInquiry() {
+  const name = document.getElementById('inqName').value.trim();
+  const content = document.getElementById('inqContent').value.trim();
+  if (!name || !content) { alert('이름과 문의 내용을 입력하세요.'); return; }
+  await api('/api/inquiries', { method: 'POST', body: {
+    name, phone: document.getElementById('inqPhone').value,
+    email: document.getElementById('inqEmail').value,
+    type: document.getElementById('inqType').value || '기타 문의', content
+  }});
+  alert('문의가 접수되었습니다. 빠른 시일 내에 답변 드리겠습니다.');
+  ['inqName','inqPhone','inqEmail','inqContent'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('inqType').selectedIndex = 0;
+}
+
+// ===== Login =====
+async function doLogin() {
+  const id = document.getElementById('loginId').value;
+  const pw = document.getElementById('loginPw').value;
+  if (!id) { alert('아이디를 입력하세요.'); return; }
+  const res = await api('/api/auth/login', { method: 'POST', body: { username: id, password: pw }});
+  if (res.error) { alert(res.error); return; }
+  alert('로그인 되었습니다.');
+  closeModal('loginModal');
+}
+
+// ===== Join =====
+async function doJoin() {
+  const name = document.getElementById('joinName').value.trim();
+  if (!name) { alert('이름을 입력하세요.'); return; }
+  await api('/api/join-requests', { method: 'POST', body: {
+    name, batch: document.getElementById('joinBatch').value,
+    company: document.getElementById('joinCompany').value,
+    phone: document.getElementById('joinPhone').value,
+    email: document.getElementById('joinEmail').value
+  }});
+  alert('회원가입 신청이 완료되었습니다.\n사무국 확인 후 승인됩니다.');
+  closeModal('joinModal');
+}
+
+// ===== Scroll & Nav =====
+const sections = document.querySelectorAll('section[id], .hero');
+const navLinks = document.querySelectorAll('.nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id') || 'home'; });
+  navLinks.forEach(a => { a.classList.remove('active'); if (a.getAttribute('href') === '#' + current) a.classList.add('active'); });
+  const btn = document.getElementById('backTop');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+navLinks.forEach(a => a.addEventListener('click', () => document.getElementById('nav').classList.remove('open')));
+
+// ===== Load Batches for Join Form =====
+async function loadBatchOptions() {
+  const batches = await api('/api/batches');
+  const el = document.getElementById('joinBatch');
+  el.innerHTML = '<option value="">기수 선택</option>' + batches.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
+}
+
+// ===== Init =====
+document.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  loadNotices();
+  loadEvents();
+  loadGallery();
+  loadOrg();
+  loadMembers();
+  loadBatchOptions();
+});
+</script>
+</body>
+</html>
